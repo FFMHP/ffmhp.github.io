@@ -1,0 +1,17 @@
+
+  <section class="panel rp gh" aria-labelledby="tkTitle">
+    <p class="gh-beta">🧪 Bản thử, chưa có trên bản chính thức</p>
+    <h2 id="tkTitle">🚚 Báo cáo tracking tình trạng đơn hàng</h2>
+    <p class="note">Kéo thả file <b>Daily PO Tracking</b> của tháng hiện tại (vd Daily_PO_Tracking_12-2026_05.12_0830.xlsx). Web tự làm file <b>Bao_cao_Tracking_don_hang</b>: Total (tình trạng đơn theo miền + Top 10 account theo ngày dự kiến giao), Hàng Tết, Hàng thường, Data. Hàng Tết theo danh sách mã Tết trong dữ liệu web. File chỉ xử lý trên máy bạn.</p>
+    <div class="drop" id="tkDrop" tabindex="0" role="button" aria-label="Chọn hoặc kéo thả file Daily PO Tracking">
+      <span class="team-ic" aria-hidden="true">📄</span>
+      <div><b id="tkName">Kéo thả file Daily PO Tracking vào đây</b><small>hoặc bấm để chọn file .xlsx</small></div>
+    </div>
+    <input type="file" id="tkFile" accept=".xlsx,.xls" multiple hidden>
+    <div class="rp-act">
+      <button type="button" class="primary" id="tkGo" disabled>Chạy báo cáo</button>
+      <button type="button" class="primary" id="tkDl" hidden>⬇ Tải file kết quả</button>
+      <span class="note" id="tkMsg" role="status" aria-live="polite"></span>
+    </div>
+    <div id="tkOut" hidden></div>
+  </section>
