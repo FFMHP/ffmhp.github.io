@@ -1,4 +1,4 @@
-/* BẢN THỬ (beta) · Team báo cáo › Báo cáo tracking tình trạng đơn hàng.
+/* Team báo cáo › Báo cáo tracking tình trạng đơn hàng.
    Đầu vào: file "Daily PO Tracking" (sheet Report, tiêu đề ở dòng có "Số PO" + "Tình trạng Xử lý đơn hàng", dòng "Report Date:" ở trên).
    Đầu ra: Bao_cao_Tracking_don_hang_dd.mm.yyyy_HHmm.xlsx (đối chiếu file mẫu 04.12.2026 của anh Tài):
    - Loại hàng: "Hàng Tết" khi Mã vật tư có trong cột Product Code của data/Ma hang Tet.csv, còn lại "Hàng thường"

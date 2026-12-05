@@ -1,9 +1,9 @@
 Mã nguồn FFM Chuyển Đơn (bản đang chạy = ../index.html, bản thử = ../beta/index.html).
 
 GHÉP & ĐƯA LÊN WEB
-- build.sh: ghép head.html + body.html + catalog.js + fuji.js + core.js + data.js + app.js + social.js + report.js + chat.js + dms.js
+- build.sh: ghép head.html + body.html + catalog.js + fuji.js + core.js + data.js + app.js + social.js + report.js + trk.js + chat.js + dms.js
   -> ffm-chuyen-don.html (chép đè ../index.html). Sửa đường dẫn "cd" trong build.sh cho đúng thư mục đang làm.
-- build_beta.sh: như trên + ghd_section.html (chèn ở <!--BETA_GHD-->) + ghd.js + trk_section.html (<!--BETA_TRK-->) + trk.js, FFM_DATA_BASE="../data/" -> ../beta/index.html.
+- build_beta.sh: như trên + ghd_section.html (chèn ở <!--BETA_GHD-->) + ghd.js, FFM_DATA_BASE="../data/" -> ../beta/index.html.
 - dms.js + khung trong body.html (trang Team đơn hàng GT #/don-hang-gt từ v74; trước đó ở Team khác từ v67): "Chuyển đổi file up DMS" (team Đơn hàng GT). Đọc "Bảng kê chi tiết hóa đơn (tất cả)"
   (vd 18112026143407PM.xlsx), chỉ lấy Xuất bán KH + Xuất khuyến mãi đã có HĐ, mã KH bỏ đuôi HP, gộp KM vào hóa đơn bán cùng số đơn theo
   mã + LOT + hạn dùng, tính lại tiền theo giá bán (CK, VAT theo % dòng bán như phần mềm), xuất .xls sheet Import 45 cột, mỗi NPP 1 file.
@@ -18,7 +18,7 @@ CẤU TRÚC
 - data.js: nạp ../data (DMKH, DMSP, Code chuyển đổi, Form final). PREFIX = tiền tố mã KH từng acc.
   Code chuyển đổi: sheet "Barcode Aeon" -> FFM_AEON_MAP; các sheet khác (SATRA, LOTTE…) -> FFM_CONV[tên sheet].
 - app.js: giao diện chuyển đơn, CODE_PREFIX (kiểm tra mã KH team tự khai báo).
-- trk.js + trk_section.html (BẢN THỬ v80, chỉ có ở beta, chèn ở <!--BETA_TRK--> trang #/bao-cao): "Báo cáo tracking tình trạng đơn hàng". Thả file Daily PO Tracking tháng hiện tại -> Bao_cao_Tracking_don_hang_dd.mm.yyyy_HHmm.xlsx (Total: tình trạng 5 trạng thái theo miền + Top 10 account; Hàng Tết, Hàng thường: Top 10; Data). Hàng Tết = Mã vật tư có trong cột Product Code của data/Ma hang Tet.csv (anh Tài upload đè khi sang mùa). Miền theo kho: Hateco Long Biên Bắc, Đà Nẵng Trung, DC Đồng An + Hyperion Nam, kho khác chỉ vào TỔNG. Top 10: đơn chưa giao xong (Đang xử lý/nhặt, Đã nhặt, Đang giao), GT giao = SL xuất × PO Price, cột theo Ngày dự kiến giao so với N = Report Date. Đối chiếu khớp file mẫu 04.12.2026.
+- trk.js + khung trong body.html (trang #/bao-cao; beta v80, bản chính v81 duyệt 05/12): "Báo cáo tracking tình trạng đơn hàng". Thả file Daily PO Tracking tháng hiện tại -> Bao_cao_Tracking_don_hang_dd.mm.yyyy_HHmm.xlsx (Total: tình trạng 5 trạng thái theo miền + Top 10 account; Hàng Tết, Hàng thường: Top 10; Data). Hàng Tết = Mã vật tư có trong cột Product Code của data/Ma hang Tet.csv (anh Tài upload đè khi sang mùa). Miền theo kho: Hateco Long Biên Bắc, Đà Nẵng Trung, DC Đồng An + Hyperion Nam, kho khác chỉ vào TỔNG. Top 10: đơn chưa giao xong (Đang xử lý/nhặt, Đã nhặt, Đang giao), GT giao = SL xuất × PO Price, cột theo Ngày dự kiến giao so với N = Report Date. Đối chiếu khớp file mẫu 04.12.2026.
 - report.js: Báo cáo List order (trang Team báo cáo #/bao-cao từ v74) -> "Total PO update dd.mm.yy.xlsx" (mẫu sheet Total = tpl_total.b64).
 - chat.js: đính kèm file trong chat (📎/kéo thả/dán) -> Apps Script upload kind='file' -> Drive "FFM Chat file đính kèm"; tin nhắn lưu "[[f:<id>|<tên>]]" (v61).
 - chat.js / social.js: chat các phòng (tong, donhang, khac) và Sinh hoạt chung qua Apps Script (FFM_API).
