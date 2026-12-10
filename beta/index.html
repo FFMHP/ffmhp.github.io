@@ -628,7 +628,7 @@ button.danger{color:var(--err);border-color:var(--err)}
 
 <footer class="foot">
   <span>Hyperion · FFM Tools</span>
-  <span class="pill demo" id="ver" title="So phiên bản này giữa các máy để biết máy nào đang dùng bản cũ">Phiên bản 10/12/2026 · v82</span>
+  <span class="pill demo" id="ver" title="So phiên bản này giữa các máy để biết máy nào đang dùng bản cũ">Phiên bản 10/12/2026 · v83</span>
   <button type="button" class="linkbtn" id="fbBtn">Báo lỗi / góp ý</button>
 </footer>
 
@@ -5000,9 +5000,132 @@ const TPL_TOTAL="UEsDBBQAAAAIAGRWbl1Gx01IlwAAAM0AAAAQAAAAZG9jUHJvcHMvYXBwLnhtbE2
     finally { $('ghDl').disabled = false; }
   };
 })();
-</script><!-- ===== LỚP GIAO DIỆN TẾT (v82) =====
+</script><!-- ===== LỚP GIAO DIỆN GIÁNG SINH (v83) =====
+  Chỉ đổi màu + trang trí, không đổi chức năng. Mọi thứ nằm trong html.xmas.
+  Tự chạy đến hết 25/12/2026 (XMAS_END), từ 26/12 tet.html tự bật. Tắt hẳn: bỏ xmas.html khỏi build.
+  Xem thử: thêm ?theme=xmas | tet | off vào link.
+-->
+<style>
+/* màu Giáng sinh: xanh thông + đỏ + trắng tuyết */
+:root.xmas{
+  --bg:#f4f7f3; --surface:#ffffff; --line:#d6e2d8; --fg:#1b2620; --muted:#5b6b61;
+  --accent:#1d6a42; --accent-fg:#ffffff; --accent-soft:#e0efe5;
+  --x-red:#c62828; --x-green:#1d6a42; --x-green2:#0f3f27; --x-gold:#e3b341;
+}
+@media (prefers-color-scheme:dark){:root.xmas:not([data-theme="light"]){
+  --bg:#111a15; --surface:#18241d; --line:#2c3d33; --fg:#e8efe9; --muted:#9fb2a6;
+  --accent:#7fd3a0; --accent-fg:#0d2116; --accent-soft:#1d3527}}
+:root.xmas[data-theme="dark"]{
+  --bg:#111a15; --surface:#18241d; --line:#2c3d33; --fg:#e8efe9; --muted:#9fb2a6;
+  --accent:#7fd3a0; --accent-fg:#0d2116; --accent-soft:#1d3527}
+
+/* thanh menu: viền đỏ + dây đèn nhấp nháy */
+.xmas .topbar{border-bottom:3px solid var(--x-red)}
+.xmas .nav a.on{font-weight:600}
+.x-lights{display:none}
+.xmas .x-lights{display:block;position:absolute;left:0;right:0;top:100%;margin-top:3px;height:22px;z-index:6;pointer-events:none;overflow:hidden}
+.x-lights svg{width:100%;height:22px;display:block}
+.x-lights .b{animation:xblink 1.6s infinite alternate}
+.x-lights .b:nth-child(3n){animation-delay:.5s}.x-lights .b:nth-child(3n+1){animation-delay:1s}
+@keyframes xblink{to{opacity:.35}}
+.xmas .team{border-top:3px solid var(--x-red)}
+.xmas .team:hover,.xmas .team:focus-visible{border-color:var(--accent);border-top-color:var(--x-red);box-shadow:0 6px 18px color-mix(in srgb,var(--x-green) 16%,transparent)}
+.xmas .scene{color:var(--x-green);opacity:.16}
+
+/* băng rôn trang chủ */
+.x-ban{display:none}
+.xmas .x-ban{display:flex;align-items:center;gap:18px;position:relative;overflow:hidden;padding:18px 22px;border-radius:14px;color:#fff;
+  background:radial-gradient(circle at 85% 15%,#2f8a5a 0,transparent 55%),linear-gradient(135deg,var(--x-green),var(--x-green2));border:2px solid var(--x-red)}
+.x-ban::after{content:"";position:absolute;left:0;right:0;bottom:0;height:12px;background:radial-gradient(circle at 10px 12px,#fff 9px,transparent 10px) 0 0/20px 12px repeat-x;opacity:.95}
+.x-ban .t1{margin:0;font-size:1.45rem;font-weight:700;color:#fff}
+.x-ban .t1 b{color:#ffd76a}
+.x-ban .t2{margin:2px 0 0;font-size:.95rem;color:#e8f5ec}
+.x-ban .cd{display:inline-block;white-space:nowrap;margin:8px 0 6px;padding:3px 12px;border-radius:99px;background:var(--x-red);color:#fff;font-weight:700;font-size:.85rem;border:1px solid #ffd76a}
+.x-ban .tx{flex:1;min-width:0;position:relative;z-index:1}
+.x-ban svg.tr{flex:none;width:128px;height:96px;position:relative;z-index:1}
+@media (max-width:560px){.x-ban svg.tr{width:76px;height:60px}.x-ban .t1{font-size:1.15rem}}
+
+/* quả châu treo hai góc (màn hình rộng) */
+.x-orn{display:none}
+@media (min-width:1260px){.xmas .x-orn{display:block;position:absolute;top:84px;width:min(200px,calc(50vw - 530px));height:190px;z-index:0;pointer-events:none}
+  .xmas .x-orn.l{left:8px}.xmas .x-orn.r{right:8px;transform:scaleX(-1)}
+  .x-orn g.sw{transform-origin:top center;animation:xswing 4s ease-in-out infinite alternate}
+  .x-orn g.sw:nth-of-type(2){animation-delay:-1.3s}.x-orn g.sw:nth-of-type(3){animation-delay:-2.6s}}
+@keyframes xswing{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
+
+/* tuyết rơi phía sau nội dung */
+.x-snow{display:none}
+.xmas .x-snow{display:block;position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.x-snow i{position:absolute;top:-12px;border-radius:50%;background:#fff;box-shadow:0 0 3px rgba(60,95,78,.75);animation:xsnow linear infinite}
+@keyframes xsnow{0%{transform:translate(0,0)}50%{transform:translate(18px,55vh)}100%{transform:translate(-8px,110vh)}}
+@media (prefers-reduced-motion:reduce){.x-snow{display:none!important}.x-lights .b,.x-orn g.sw{animation:none!important}}
+</style>
+<script>
+(function(){
+  var XMAS = new Date(2026,11,25);      // Giáng sinh 25/12/2026
+  var XMAS_END = new Date(2026,11,26);  // từ 26/12 chuyển sang Tết (tet.html)
+  var now = new Date();
+  var q = (location.search.match(/[?&]theme=(\w+)/) || [])[1];
+  if (q ? q !== 'xmas' : now >= XMAS_END) return;
+  document.documentElement.classList.add('xmas');
+
+  function lights(){
+    var w = Math.max(320, Math.min(2400, window.innerWidth || 1600)), n = Math.round(w / 32), p = '<path d="M0 4 ' , dots = '';
+    for (var i = 0; i < n; i++){ var x = (i + .5) * w / n, y = i % 2 ? 9 : 5; p += 'L' + x.toFixed(0) + ' ' + y + ' ';
+      var c = ['#e53935','#fbc02d','#43a047','#1e88e5','#fb8c00'][i % 5];
+      dots += '<g class="b"><rect x="' + (x-1.5).toFixed(1) + '" y="' + y + '" width="3" height="3" fill="#555"/><ellipse cx="' + x.toFixed(1) + '" cy="' + (y+8) + '" rx="3.2" ry="5" fill="' + c + '"/></g>'; }
+    p += '" stroke="#3b4a40" stroke-width="1.2" fill="none"/>';
+    var d = document.createElement('div'); d.className = 'x-lights'; d.setAttribute('aria-hidden','true');
+    d.innerHTML = '<svg viewBox="0 0 ' + w + ' 22" preserveAspectRatio="none">' + p + dots + '</svg>';
+    return d;
+  }
+  function ornaments(side){
+    var o = [[40,70,'#c62828',16],[105,120,'#e3b341',13],[165,85,'#1d6a42',15]], h = '';
+    o.forEach(function(a){
+      h += '<g class="sw"><line x1="' + a[0] + '" y1="0" x2="' + a[0] + '" y2="' + (a[1]-a[3]) + '" stroke="#9aa89f" stroke-width="1.4"/>'
+        + '<rect x="' + (a[0]-4) + '" y="' + (a[1]-a[3]-5) + '" width="8" height="6" rx="1.5" fill="#c9a23a"/>'
+        + '<circle cx="' + a[0] + '" cy="' + a[1] + '" r="' + a[3] + '" fill="' + a[2] + '"/>'
+        + '<path d="M' + (a[0]-a[3]+3) + ' ' + a[1] + ' q' + (a[3]-3) + ' 6 ' + (2*a[3]-6) + ' 0" stroke="#fff" stroke-opacity=".7" stroke-width="2" fill="none"/>'
+        + '<circle cx="' + (a[0]-a[3]/3) + '" cy="' + (a[1]-a[3]/3) + '" r="' + (a[3]/4) + '" fill="#fff" fill-opacity=".55"/></g>';
+    });
+    var s = document.createElementNS('http://www.w3.org/2000/svg','svg');
+    s.setAttribute('class','x-orn ' + side); s.setAttribute('viewBox','0 0 200 190'); s.setAttribute('aria-hidden','true'); s.innerHTML = h;
+    return s;
+  }
+  function init(){
+    var b = document.body; if (!b || document.querySelector('.x-snow')) return;
+    (document.querySelector('.topbar') || b).appendChild(lights()); b.appendChild(ornaments('l')); b.appendChild(ornaments('r'));
+    var f = document.createElement('div'); f.className = 'x-snow'; f.setAttribute('aria-hidden','true');
+    var h = ''; for (var i = 0; i < 28; i++){ var z = (3 + Math.random()*4).toFixed(1);
+      h += '<i style="left:' + (Math.random()*100).toFixed(1) + '%;width:' + z + 'px;height:' + z + 'px;opacity:' + (.5 + Math.random()*.45).toFixed(2) + ';animation-duration:' + (10 + Math.random()*12).toFixed(1) + 's;animation-delay:-' + (Math.random()*22).toFixed(1) + 's"></i>'; }
+    f.innerHTML = h; b.insertBefore(f, b.firstChild);
+
+    var home = document.getElementById('pageHome');
+    if (home){
+      var days = Math.round((XMAS - new Date(now.getFullYear(),now.getMonth(),now.getDate())) / 864e5);
+      var cd = days > 1 ? 'Còn ' + days + ' ngày nữa là Giáng sinh' : (days === 1 ? 'Đêm nay là đêm Noel' : 'Giáng sinh vui vẻ!');
+      var ban = document.createElement('section'); ban.className = 'x-ban'; ban.setAttribute('aria-label','Chúc mừng Giáng sinh');
+      ban.innerHTML = '<div class="tx"><p class="t1">Merry Christmas · <b>Giáng sinh an lành</b></p>'
+        + '<p class="t2">Phòng FFM chúc cả team mùa Noel ấm áp, đơn về đều tay, giao hàng đúng hẹn cuối năm!</p>'
+        + '<span class="cd">🎄 ' + cd + '</span></div>'
+        + '<svg class="tr" viewBox="0 0 128 96" aria-hidden="true">'
+        +   '<polygon points="48,6 50.6,12 57,12 52,16 54,22 48,18.5 42,22 44,16 39,12 45.4,12" fill="#ffd76a"/>'
+        +   '<polygon points="48,16 28,44 38,44 20,68 34,68 14,88 82,88 62,68 76,68 58,44 68,44" fill="#2e9e5e" stroke="#bfe8cc" stroke-width="1.5"/>'
+        +   '<rect x="43" y="88" width="10" height="7" fill="#7a4b2a"/>'
+        +   '<circle cx="42" cy="40" r="3" fill="#e53935"/><circle cx="56" cy="54" r="3" fill="#ffd76a"/><circle cx="36" cy="62" r="3" fill="#ffd76a"/><circle cx="60" cy="74" r="3" fill="#e53935"/><circle cx="30" cy="80" r="3" fill="#1e88e5"/><circle cx="48" cy="70" r="3" fill="#fff"/>'
+        +   '<rect x="80" y="64" width="30" height="26" rx="2" fill="#e53935"/><rect x="92" y="64" width="6" height="26" fill="#ffd76a"/><rect x="80" y="72" width="30" height="5" fill="#ffd76a"/>'
+        +   '<path d="M95 64 q-10 -10 -12 -2 q4 4 12 2 q8 -6 12 2 q-4 6 -12 -2" fill="none" stroke="#ffd76a" stroke-width="2"/>'
+        +   '<rect x="104" y="76" width="20" height="14" rx="2" fill="#fff"/><rect x="112" y="76" width="4" height="14" fill="#1d6a42"/>'
+        + '</svg>';
+      home.insertBefore(ban, home.firstChild);
+    }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();
+</script>
+<!-- ===== LỚP GIAO DIỆN TẾT (v82-v83) =====
   Chỉ đổi màu + trang trí, không đổi chức năng. Mọi thứ nằm trong html.tet.
-  TẮT SAU TẾT: bỏ tet.html khỏi build (build.sh / build_beta.sh), hoặc để tự tắt sau ngày TET_END bên dưới.
+  Tự bật từ TET_START (26/12/2026), tự tắt từ TET_END (01/03/2027). Tắt hẳn: bỏ tet.html khỏi build.
 -->
 <style>
 /* màu Tết: đỏ son + vàng kim trên nền kem */
@@ -5066,10 +5189,12 @@ const TPL_TOTAL="UEsDBBQAAAAIAGRWbl1Gx01IlwAAAM0AAAAQAAAAZG9jUHJvcHMvYXBwLnhtbE2
 </svg>
 <script>
 (function(){
-  var TET = new Date(2027,1,6);      // mùng 1 Tết Đinh Mùi: 06/02/2027
-  var TET_END = new Date(2027,2,1);  // tự tắt từ 01/03/2027
+  var TET = new Date(2027,1,6);        // mùng 1 Tết Đinh Mùi: 06/02/2027
+  var TET_START = new Date(2026,11,26); // bật từ 26/12/2026 (trước đó là Giáng sinh, xmas.html)
+  var TET_END = new Date(2027,2,1);    // tự tắt từ 01/03/2027
   var now = new Date();
-  if (now >= TET_END) return;
+  var q = (location.search.match(/[?&]theme=(\w+)/) || [])[1];   // xem thử: ?theme=tet | xmas | off
+  if (q ? q !== 'tet' : (now < TET_START || now >= TET_END)) return;
   var R = document.documentElement; R.classList.add('tet');
 
   function branch(fl, side){

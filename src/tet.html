@@ -1,6 +1,6 @@
-<!-- ===== LỚP GIAO DIỆN TẾT (v82) =====
+<!-- ===== LỚP GIAO DIỆN TẾT (v82-v83) =====
   Chỉ đổi màu + trang trí, không đổi chức năng. Mọi thứ nằm trong html.tet.
-  TẮT SAU TẾT: bỏ tet.html khỏi build (build.sh / build_beta.sh), hoặc để tự tắt sau ngày TET_END bên dưới.
+  Tự bật từ TET_START (26/12/2026), tự tắt từ TET_END (01/03/2027). Tắt hẳn: bỏ tet.html khỏi build.
 -->
 <style>
 /* màu Tết: đỏ son + vàng kim trên nền kem */
@@ -64,10 +64,12 @@
 </svg>
 <script>
 (function(){
-  var TET = new Date(2027,1,6);      // mùng 1 Tết Đinh Mùi: 06/02/2027
-  var TET_END = new Date(2027,2,1);  // tự tắt từ 01/03/2027
+  var TET = new Date(2027,1,6);        // mùng 1 Tết Đinh Mùi: 06/02/2027
+  var TET_START = new Date(2026,11,26); // bật từ 26/12/2026 (trước đó là Giáng sinh, xmas.html)
+  var TET_END = new Date(2027,2,1);    // tự tắt từ 01/03/2027
   var now = new Date();
-  if (now >= TET_END) return;
+  var q = (location.search.match(/[?&]theme=(\w+)/) || [])[1];   // xem thử: ?theme=tet | xmas | off
+  if (q ? q !== 'tet' : (now < TET_START || now >= TET_END)) return;
   var R = document.documentElement; R.classList.add('tet');
 
   function branch(fl, side){
