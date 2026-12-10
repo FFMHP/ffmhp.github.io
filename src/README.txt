@@ -13,10 +13,10 @@ GHÉP & ĐƯA LÊN WEB
 
 CẤU TRÚC
 - tet.html (v82 beta, 10/12/2026): lớp giao diện Tết (đỏ/vàng, cành đào + mai, câu đối 2 bên màn hình rộng, băng rôn + lì xì + đếm ngày ở trang chủ, cánh hoa rơi).
-  Chỉ thêm class 'tet' cho <html> và trang trí, không đổi chức năng. build_beta.sh đã ghép tet.html; build.sh chưa (chờ anh Tài duyệt mới thêm).
+  Chỉ thêm class 'tet' cho <html> và trang trí, không đổi chức năng. build.sh ghép xmas.html + tet.html ở cuối (bản chính từ v83, anh Tài duyệt 10/12); beta lấy theo build.sh.
   Tự bật 26/12/2026 (TET_START), tự tắt 01/03/2027 (TET_END). Tắt hẳn: bỏ tet.html khỏi build. Mùa sau: sửa ngày + dòng chữ năm.
-- xmas.html (v83 beta): lớp giao diện Giáng sinh (xanh thông/đỏ, dây đèn dưới menu, quả châu 2 góc, tuyết rơi, băng rôn + cây thông + đếm ngày). Chạy đến hết 25/12/2026 (XMAS_END) rồi tet.html tự thay.
-  Ghép trước tet.html trong build_beta.sh. Xem thử theme bất kỳ: thêm ?theme=xmas | tet | off vào link.
+- xmas.html (v83 bản chính + beta): lớp giao diện Giáng sinh (xanh thông/đỏ, dây đèn dưới menu, quả châu 2 góc, tuyết rơi, băng rôn + cây thông + đếm ngày). Chạy đến hết 25/12/2026 (XMAS_END) rồi tet.html tự thay.
+  Ghép trước tet.html trong build.sh. Xem thử theme bất kỳ: thêm ?theme=xmas | tet | off vào link.
 - core.js: ACCOUNTS (mỗi acc 1 mục: label, accept, leadDays/workDays/fromNgayVe, customers, parse/parseFile) + các hàm đọc file.
   Acc mới: ngày giao = ngày về đơn + 3 ngày làm việc (không tính CN). Dùng FORM_2, barcode vào cột C.
 - fuji.js: đọc PDF/ảnh scan (pdfPageImages, findGrid, imageParse(opts)); BRG, SATRA dùng.
