@@ -12,6 +12,9 @@ GHÉP & ĐƯA LÊN WEB
 - Mỗi lần đưa lên: tăng số bản "vNN" trong body.html, commit, push; GitHub Pages cập nhật sau ~1 phút.
 
 CẤU TRÚC
+- tet.html (v82 beta, 10/12/2026): lớp giao diện Tết (đỏ/vàng, cành đào + mai, câu đối 2 bên màn hình rộng, băng rôn + lì xì + đếm ngày ở trang chủ, cánh hoa rơi).
+  Chỉ thêm class 'tet' cho <html> và trang trí, không đổi chức năng. build_beta.sh đã ghép tet.html; build.sh chưa (chờ anh Tài duyệt mới thêm).
+  TẮT: bỏ tet.html khỏi build rồi build lại; hoặc để tự tắt từ 01/03/2027 (TET_END trong tet.html). Mùa Tết sau: sửa TET, TET_END, dòng chữ năm.
 - core.js: ACCOUNTS (mỗi acc 1 mục: label, accept, leadDays/workDays/fromNgayVe, customers, parse/parseFile) + các hàm đọc file.
   Acc mới: ngày giao = ngày về đơn + 3 ngày làm việc (không tính CN). Dùng FORM_2, barcode vào cột C.
 - fuji.js: đọc PDF/ảnh scan (pdfPageImages, findGrid, imageParse(opts)); BRG, SATRA dùng.

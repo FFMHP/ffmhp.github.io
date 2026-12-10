@@ -1,0 +1,113 @@
+<!-- ===== LỚP GIAO DIỆN TẾT (v82) =====
+  Chỉ đổi màu + trang trí, không đổi chức năng. Mọi thứ nằm trong html.tet.
+  TẮT SAU TẾT: bỏ tet.html khỏi build (build.sh / build_beta.sh), hoặc để tự tắt sau ngày TET_END bên dưới.
+-->
+<style>
+/* màu Tết: đỏ son + vàng kim trên nền kem */
+:root.tet{
+  --bg:#fff7ec; --surface:#fffdf9; --line:#efd8b6; --fg:#2b1b14; --muted:#7a5e4f;
+  --accent:#b8231b; --accent-fg:#ffffff; --accent-soft:#fde5df;
+  --gold:#d9a21b; --gold-soft:#fff0c4; --tet-red:#b8231b; --tet-red2:#7d130d;
+}
+@media (prefers-color-scheme:dark){:root.tet:not([data-theme="light"]){
+  --bg:#1c1311; --surface:#271a17; --line:#4a302a; --fg:#f1e6dc; --muted:#b9a093;
+  --accent:#ff8a7a; --accent-fg:#2a0d09; --accent-soft:#45201b; --gold:#f2c14e; --gold-soft:#3b2e12}}
+:root.tet[data-theme="dark"]{
+  --bg:#1c1311; --surface:#271a17; --line:#4a302a; --fg:#f1e6dc; --muted:#b9a093;
+  --accent:#ff8a7a; --accent-fg:#2a0d09; --accent-soft:#45201b; --gold:#f2c14e; --gold-soft:#3b2e12}
+
+/* thanh menu: viền đỏ + chỉ vàng */
+.tet .topbar{border-bottom:3px solid var(--tet-red);box-shadow:0 3px 0 var(--gold)}
+.tet .nav a.on{font-weight:600}
+.tet .team{border-top:3px solid var(--gold)}
+.tet .team:hover,.tet .team:focus-visible{border-color:var(--accent);border-top-color:var(--gold);box-shadow:0 6px 18px color-mix(in srgb,var(--tet-red) 14%,transparent)}
+.tet .panel,.tet .card{border-color:var(--line)}
+.tet .scene{color:var(--tet-red);opacity:.14}
+
+/* băng rôn chúc Tết ở trang chủ */
+.tet-ban{display:none}
+.tet .tet-ban{display:flex;align-items:center;gap:18px;position:relative;overflow:hidden;padding:18px 22px;border-radius:14px;color:#fff;
+  background:radial-gradient(circle at 85% 20%,#d8392e 0,transparent 55%),linear-gradient(135deg,var(--tet-red),var(--tet-red2));border:2px solid var(--gold)}
+.tet-ban .t1{margin:0;font-size:1.45rem;font-weight:700;color:#ffd75e;letter-spacing:.01em}
+.tet-ban .t2{margin:2px 0 0;font-size:.95rem;color:#fff3e6}
+.tet-ban .cd{display:inline-block;margin-top:8px;padding:3px 12px;border-radius:99px;background:#ffd75e;color:#6b0f0a;font-weight:700;font-size:.85rem}
+.tet-ban .tx{flex:1;min-width:0;position:relative;z-index:1}
+.tet-ban svg.lx{flex:none;width:118px;height:84px;position:relative;z-index:1}
+@media (max-width:560px){.tet-ban svg.lx{width:72px;height:56px}.tet-ban .t1{font-size:1.15rem}}
+
+/* câu đối hai bên (chỉ màn hình rộng) */
+.tet-cd{display:none}
+@media (min-width:1260px){.tet .tet-cd{display:flex;position:absolute;top:232px;z-index:1;flex-direction:column;align-items:center;gap:6px;width:58px;padding:14px 0;
+  background:linear-gradient(180deg,#c42a20,#9b1810);border:2px solid var(--gold);border-radius:6px;color:#ffd75e;font-weight:700;font-size:15px;line-height:1.15;
+  box-shadow:0 4px 14px rgba(120,20,10,.25);pointer-events:none}
+  .tet .tet-cd.l{left:calc(50% - 520px - 86px)}.tet .tet-cd.r{right:calc(50% - 520px - 86px)}
+  .tet .tet-cd span{writing-mode:horizontal-tb;text-align:center}}
+
+/* cành đào (trái) + cành mai (phải) dưới thanh menu */
+.tet-br{display:none}
+@media (min-width:1260px){.tet .tet-br{display:block;position:absolute;top:62px;width:min(230px,calc(50vw - 530px));height:150px;z-index:0;pointer-events:none}
+  .tet .tet-br.l{left:0}.tet .tet-br.r{right:0;transform:scaleX(-1)}}
+
+/* cánh hoa rơi nhẹ phía sau nội dung */
+.tet-fall{display:none}
+.tet .tet-fall{display:block;position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.tet-fall i{position:absolute;top:-20px;width:10px;height:10px;border-radius:60% 0 60% 0;opacity:.6;animation:tetfall linear infinite}
+.tet-fall i.d{background:#f6a5c0}.tet-fall i.m{background:#f7c62f}
+@keyframes tetfall{0%{transform:translate(0,0) rotate(0)}100%{transform:translate(60px,110vh) rotate(540deg)}}
+@media (prefers-reduced-motion:reduce){.tet-fall{display:none!important}}
+</style>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="tetFlD" viewBox="-12 -12 24 24"><g fill="#f7a8c4"><circle cx="0" cy="-6" r="5.2"/><circle cx="5.7" cy="-1.9" r="5.2"/><circle cx="3.5" cy="4.9" r="5.2"/><circle cx="-3.5" cy="4.9" r="5.2"/><circle cx="-5.7" cy="-1.9" r="5.2"/></g><circle r="2.6" fill="#c2185b"/></symbol>
+    <symbol id="tetFlM" viewBox="-12 -12 24 24"><g fill="#f9c933"><circle cx="0" cy="-6" r="5.2"/><circle cx="5.7" cy="-1.9" r="5.2"/><circle cx="3.5" cy="4.9" r="5.2"/><circle cx="-3.5" cy="4.9" r="5.2"/><circle cx="-5.7" cy="-1.9" r="5.2"/></g><circle r="2.6" fill="#e0701b"/></symbol>
+  </defs>
+</svg>
+<script>
+(function(){
+  var TET = new Date(2027,1,6);      // mùng 1 Tết Đinh Mùi: 06/02/2027
+  var TET_END = new Date(2027,2,1);  // tự tắt từ 01/03/2027
+  var now = new Date();
+  if (now >= TET_END) return;
+  var R = document.documentElement; R.classList.add('tet');
+
+  function branch(fl, side){
+    var p = '<path d="M0 18 C60 30 100 20 150 50 S210 90 228 120" stroke="#6b3f2a" stroke-width="5" fill="none" stroke-linecap="round"/>'
+          + '<path d="M70 26 C90 50 96 70 92 96 M150 50 C160 30 178 22 196 20 M118 38 C128 60 140 72 160 80" stroke="#6b3f2a" stroke-width="3" fill="none" stroke-linecap="round"/>';
+    var pts = [[30,20,22],[62,30,18],[92,96,20],[86,62,14],[150,50,22],[196,20,18],[176,26,13],[160,80,20],[214,100,18],[226,122,15],[118,38,15],[132,62,13]];
+    pts.forEach(function(q){ p += '<use href="#'+fl+'" x="'+(q[0]-q[2]/2)+'" y="'+(q[1]-q[2]/2)+'" width="'+q[2]+'" height="'+q[2]+'"/>'; });
+    var s = document.createElementNS('http://www.w3.org/2000/svg','svg');
+    s.setAttribute('class','tet-br '+side); s.setAttribute('viewBox','0 0 240 150'); s.setAttribute('aria-hidden','true'); s.innerHTML = p;
+    return s;
+  }
+  function couplet(text, side){
+    var d = document.createElement('div'); d.className = 'tet-cd '+side; d.setAttribute('aria-hidden','true');
+    d.innerHTML = text.split(' ').map(function(w){ return '<span>'+w+'</span>'; }).join('');
+    return d;
+  }
+  function init(){
+    var b = document.body; if (!b || document.querySelector('.tet-fall')) return;
+    b.appendChild(branch('tetFlD','l')); b.appendChild(branch('tetFlM','r'));
+    b.appendChild(couplet('Niên thịnh vượng phúc lộc vô biên','l'));   // vế dưới bên trái
+    b.appendChild(couplet('Xuân an khang đức tài như ý','r'));        // vế trên bên phải
+    var f = document.createElement('div'); f.className = 'tet-fall'; f.setAttribute('aria-hidden','true');
+    var h = ''; for (var i = 0; i < 10; i++) h += '<i class="'+(i%2?'m':'d')+'" style="left:'+(Math.random()*100).toFixed(1)+'%;animation-duration:'+(11+Math.random()*9).toFixed(1)+'s;animation-delay:-'+(Math.random()*20).toFixed(1)+'s"></i>';
+    f.innerHTML = h; b.insertBefore(f, b.firstChild);
+
+    var home = document.getElementById('pageHome');
+    if (home){
+      var days = Math.ceil((TET - new Date(now.getFullYear(),now.getMonth(),now.getDate())) / 864e5);
+      var cd = days > 0 ? 'Còn ' + days + ' ngày nữa là Tết' : (days > -7 ? 'Mùng ' + (1 - days) + ' Tết' : 'Năm mới vạn sự như ý');
+      var ban = document.createElement('section'); ban.className = 'tet-ban'; ban.setAttribute('aria-label','Chúc mừng năm mới');
+      ban.innerHTML = '<div class="tx"><p class="t1">Chúc Mừng Năm Mới · Xuân Đinh Mùi 2027</p>'
+        + '<p class="t2">Phòng FFM chúc cả team một năm an khang, thịnh vượng, đơn về đều tay, giao hàng suôn sẻ!</p>'
+        + '<span class="cd">🧧 ' + cd + '</span></div>'
+        + '<svg class="lx" viewBox="0 0 118 84" aria-hidden="true">'
+        +   '<g transform="rotate(-10 30 44)"><rect x="8" y="10" width="44" height="66" rx="5" fill="#e53935" stroke="#ffd75e" stroke-width="2"/><path d="M8 26 L30 40 L52 26" fill="none" stroke="#ffd75e" stroke-width="2"/><circle cx="30" cy="54" r="13" fill="#ffd75e"/><text x="30" y="57.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#b8231b">Lộc</text></g>'
+        +   '<g transform="rotate(9 84 42)"><rect x="62" y="8" width="44" height="66" rx="5" fill="#c62828" stroke="#ffd75e" stroke-width="2"/><path d="M62 24 L84 38 L106 24" fill="none" stroke="#ffd75e" stroke-width="2"/><circle cx="84" cy="52" r="13" fill="#ffd75e"/><text x="84" y="55.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#b8231b">Phúc</text></g>'
+        + '</svg>';
+      home.insertBefore(ban, home.firstChild);
+    }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();
+</script>
