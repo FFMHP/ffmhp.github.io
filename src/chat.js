@@ -3,6 +3,7 @@
    #/don-hang     -> Team đơn hàng MT (chuyển đơn FORM_2_HP), phòng "donhang"
    #/don-hang-gt  -> Team đơn hàng GT (Chuyển đổi file up DMS), phòng "khac"
    #/bao-cao      -> Team báo cáo (Báo cáo List order), phòng "khac"
+   #/helpdesk     -> Team Helpdesk (file hàng đổi -> FORM_5_HP), phòng "khac"
    #/khac         -> Team khác (tính năng đang xây dựng), phòng "khac" (giữ lịch sử cũ; Apps Script chưa có phòng gt/baocao, phòng lạ bị đẩy về "tong")
    Tin nhắn lưu ở sheet "Chat" (cột Phòng). Hỏi tin mới 15 giây/lần khi mở khung, 60 giây/lần khi đóng. */
 (function () {
@@ -12,6 +13,7 @@
     'don-hang': { page: 'pageOrders', room: 'donhang', title: 'Chat team đơn hàng MT', doc: 'FFM Chuyển Đơn · Đơn hàng MT' },
     'don-hang-gt': { page: 'pageGT', room: 'khac', title: 'Chat team GT · Báo cáo · Khác', doc: 'FFM · Đơn hàng GT' },
     'bao-cao': { page: 'pageReport', room: 'khac', title: 'Chat team GT · Báo cáo · Khác', doc: 'FFM · Team báo cáo' },
+    'helpdesk': { page: 'pageHelpdesk', room: 'khac', title: 'Chat team GT · Báo cáo · Khác', doc: 'FFM · Helpdesk' },
     'khac': { page: 'pageOther', room: 'khac', title: 'Chat team GT · Báo cáo · Khác', doc: 'FFM · Team khác' },
     'sinh-hoat': { page: 'pageSocial', room: 'tong', title: 'Chat chung FFM', doc: 'FFM · Sinh hoạt chung' }
   };

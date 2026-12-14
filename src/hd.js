@@ -1,4 +1,4 @@
-/* BẢN THỬ (beta) · Team khác › Helpdesk: chuyển file hàng đổi sang FORM_5_HP.
+/* Trang Team Helpdesk #/helpdesk (bản chính từ v85, anh Tài duyệt 14/12/2026; beta v84) › Helpdesk: chuyển file hàng đổi sang FORM_5_HP.
    Đầu vào: file hàng đổi (mẫu "file nguồn.xlsx" 14/12/2026): ô "Ngày dự kiến" ở đầu file, bảng cột
    STT (tên sale) | Số HĐ | Mã CH | Tên CH | Barcode | Tên hàng | Số lượng | HSD yêu cầu | Diễn Giải | …
    Quy tắc (mẫu FORM_5_HP.xlsx, anh Tài 14/12/2026):

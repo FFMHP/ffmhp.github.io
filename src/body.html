@@ -45,6 +45,7 @@
       <a href="#/don-hang" data-route="don-hang">Đơn hàng MT</a>
       <a href="#/don-hang-gt" data-route="don-hang-gt">Đơn hàng GT</a>
       <a href="#/bao-cao" data-route="bao-cao">Báo cáo</a>
+      <a href="#/helpdesk" data-route="helpdesk">Helpdesk</a>
       <a href="#/khac" data-route="khac">Team khác</a>
       <a href="#/sinh-hoat" data-route="sinh-hoat">Sinh hoạt chung</a>
     </nav>
@@ -83,6 +84,11 @@
       <b>Team báo cáo</b>
       <small>Báo cáo List order, tracking tình trạng đơn hàng.</small>
     </a>
+    <a class="team" href="#/helpdesk">
+      <span class="team-ic" aria-hidden="true">🛠</span>
+      <b>Team Helpdesk</b>
+      <small>Chuyển file hàng đổi sang FORM_5_HP, mỗi cửa hàng 1 file.</small>
+    </a>
     <a class="team" href="#/khac">
       <span class="team-ic" aria-hidden="true">🧩</span>
       <b>Team khác</b>
@@ -98,7 +104,7 @@
     <div class="stats-h"><b>Hôm nay</b><span class="note" id="statsNote">Đang tải…</span></div>
     <div class="tiles tiles2">
       <div class="tile"><span class="tile-l">📦 Đơn hàng MT</span><span class="tile-n" id="stDon">–</span><span class="tile-l">thao tác hôm nay</span></div>
-      <div class="tile"><span class="tile-l">🧾 GT · 📊 Báo cáo · 🧩 Khác</span><span class="tile-n" id="stKhac">–</span><span class="tile-l">thao tác hôm nay</span></div>
+      <div class="tile"><span class="tile-l">🧾 GT · 📊 Báo cáo · 🛠 Helpdesk · 🧩 Khác</span><span class="tile-n" id="stKhac">–</span><span class="tile-l">thao tác hôm nay</span></div>
     </div>
   </section>
 </div>
@@ -217,6 +223,40 @@
   </section>
 </div>
 
+<div class="wrap page" id="pageHelpdesk" hidden>
+  <header>
+    <div>
+      <h1>Team <span>Helpdesk</span></h1>
+      <p class="sub">Chuyển file hàng đổi sang FORM_5_HP để up lên hệ thống. Xử lý ngay trên trình duyệt, file không gửi đi đâu.</p>
+    </div>
+  </header>
+  <section class="panel rp gh" aria-labelledby="hdTitle">
+    <h2 id="hdTitle">🛠 Helpdesk: chuyển file hàng đổi sang FORM_5_HP</h2>
+    <p class="note">Kéo thả file hàng đổi (bảng có cột <b>Số HĐ, Mã CH, Tên CH, Barcode, Tên hàng, Số lượng</b>). Web làm <b>mỗi cửa hàng 1 file FORM_5_HP</b> (mỗi số HĐ 1 file), tải từng file hoặc tải tất cả trong 1 file zip. File chỉ xử lý trên máy bạn.</p>
+    <div class="drop" id="hdDrop" tabindex="0" role="button" aria-label="Chọn hoặc kéo thả file hàng đổi">
+      <span class="team-ic" aria-hidden="true">📄</span>
+      <div><b id="hdName">Kéo thả file hàng đổi vào đây</b><small>hoặc bấm để chọn file .xlsx (chọn được nhiều file)</small></div>
+    </div>
+    <input type="file" id="hdFile" accept=".xlsx,.xls" multiple hidden>
+    <div class="gh-filters">
+      <label>Ngày giao hàng yêu cầu <input type="date" id="hdDate"></label>
+      <label>Loại đơn hàng <select id="hdLoai"></select></label>
+      <label><input type="checkbox" id="hdDg" checked> Ghi Diễn giải của file vào ô Diễn giải</label>
+    </div>
+    <p class="note" style="margin:4px 0 0">Ngày giao để trống thì lấy <b>Ngày dự kiến</b> ghi trên file.</p>
+    <div class="rp-act">
+      <button type="button" class="primary" id="hdGo" disabled>Chuyển đổi</button>
+      <button type="button" class="primary" id="hdAll" hidden>⬇ Tải tất cả (.zip)</button>
+      <span class="note" id="hdMsg" role="status" aria-live="polite"></span>
+    </div>
+    <div id="hdOut" hidden>
+      <ul class="issues" id="hdWarn" style="margin:12px 0 0"></ul>
+      <div class="rp-kpi" id="hdKpi"></div>
+      <div id="hdList"></div>
+    </div>
+  </section>
+</div>
+
 <div class="wrap page" id="pageOther" hidden>
   <header>
     <div>
@@ -304,7 +344,7 @@
 
 <footer class="foot">
   <span>Hyperion · FFM Tools</span>
-  <span class="pill demo" id="ver" title="So phiên bản này giữa các máy để biết máy nào đang dùng bản cũ">Phiên bản 14/12/2026 · v84</span>
+  <span class="pill demo" id="ver" title="So phiên bản này giữa các máy để biết máy nào đang dùng bản cũ">Phiên bản 14/12/2026 · v85</span>
   <button type="button" class="linkbtn" id="fbBtn">Báo lỗi / góp ý</button>
 </footer>
 

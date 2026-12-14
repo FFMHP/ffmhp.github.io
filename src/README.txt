@@ -24,14 +24,14 @@ CẤU TRÚC
   Code chuyển đổi: sheet "Barcode Aeon" -> FFM_AEON_MAP; các sheet khác (SATRA, LOTTE…) -> FFM_CONV[tên sheet].
 - app.js: giao diện chuyển đơn, CODE_PREFIX (kiểm tra mã KH team tự khai báo).
 - trk.js + khung trong body.html (trang #/bao-cao; beta v80, bản chính v81 duyệt 05/12): "Báo cáo tracking tình trạng đơn hàng". Thả file Daily PO Tracking tháng hiện tại -> Bao_cao_Tracking_don_hang_dd.mm.yyyy_HHmm.xlsx (Total: tình trạng 5 trạng thái theo miền + Top 10 account; Hàng Tết, Hàng thường: Top 10; Data). Hàng Tết = Mã vật tư có trong cột Product Code của data/Ma hang Tet.csv (anh Tài upload đè khi sang mùa). Miền theo kho: Hateco Long Biên Bắc, Đà Nẵng Trung, DC Đồng An + Hyperion Nam, kho khác chỉ vào TỔNG. Top 10: đơn chưa giao xong (Đang xử lý/nhặt, Đã nhặt, Đang giao), GT giao = SL xuất × PO Price, cột theo Ngày dự kiến giao so với N = Report Date. Đối chiếu khớp file mẫu 04.12.2026.
-- hd.js + hd_section.html (BẢN THỬ, chỉ ở beta, v84 14/12/2026, trang Team khác #/khac): "Helpdesk: chuyển file hàng đổi sang FORM_5_HP".
+- hd.js + khung trong body.html (trang Team Helpdesk #/helpdesk, lối vào thứ 5 trên trang chủ; beta v84, bản chính v85 anh Tài duyệt 14/12/2026, phòng chat "khac"): "Helpdesk: chuyển file hàng đổi sang FORM_5_HP". build.sh nhúng tpl_form5_hd.b64 thành HD_TPL.
   Đọc file hàng đổi (mẫu D:\Cong_Tai\Chuyển đổi Helpdesk\file nguồn.xlsx: Ngày dự kiến ô đầu file; cột Số HĐ, Mã CH, Tên CH, Barcode, Tên hàng, Số lượng, HSD yêu cầu, Diễn Giải).
   Mỗi Số HĐ 1 file FORM_5_HP (cửa hàng có thêm đơn -VAT10 ra 2 file): C9 số đơn = Số HĐ, C10 = Mã CH, C11 = Tên CH, C13 = Ngày dự kiến (team đổi được), C14 = Diễn giải;
   dòng 20+: D product code = cột Barcode, E tên, F SL, J Loại đơn hàng (mặc định Đơn hàng đổi hàng). Mẫu form = tpl_form5_hd.b64 (FORM_5_HP.xlsx anh Tài gửi). Tải từng file hoặc zip tất cả.
 - report.js: Báo cáo List order (trang Team báo cáo #/bao-cao từ v74) -> "Total PO update dd.mm.yy.xlsx" (mẫu sheet Total = tpl_total.b64).
 - chat.js: đính kèm file trong chat (📎/kéo thả/dán) -> Apps Script upload kind='file' -> Drive "FFM Chat file đính kèm"; tin nhắn lưu "[[f:<id>|<tên>]]" (v61).
 - chat.js / social.js: chat các phòng (tong, donhang, khac) và Sinh hoạt chung qua Apps Script (FFM_API).
-- Trang chủ 4 lối vào (v74): Đơn hàng MT #/don-hang (phòng donhang), Đơn hàng GT #/don-hang-gt, Báo cáo #/bao-cao, Team khác #/khac (tính năng đang xây).
+- Trang chủ 4 lối vào (v74; v85 thêm Helpdesk #/helpdesk): Đơn hàng MT #/don-hang (phòng donhang), Đơn hàng GT #/don-hang-gt, Báo cáo #/bao-cao, Team khác #/khac (tính năng đang xây).
   GT, Báo cáo, Team khác dùng chung phòng "khac" (anh Tài chọn 19/11): Apps Script không nhận phòng lạ, phòng lạ bị đẩy về "tong".
 
 QUY TẮC
