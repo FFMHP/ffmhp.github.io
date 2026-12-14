@@ -192,6 +192,7 @@
 
   $('hdGo').onclick = async () => {
     if (!files.length) return;
+    if (!(($('who') || {}).value || '').trim()) { $('hdMsg').textContent = 'Nhập tên của bạn (góc trên bên phải) trước khi chuyển đổi.'; window.FFM_askName && window.FFM_askName(); return; }
     const btn = $('hdGo'); btn.disabled = true; $('hdMsg').textContent = 'Đang đọc file…';
     try {
       const F = [];

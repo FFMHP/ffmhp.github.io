@@ -643,7 +643,7 @@ button.danger{color:var(--err);border-color:var(--err)}
 
 <footer class="foot">
   <span>Hyperion · FFM Tools</span>
-  <span class="pill demo" id="ver" title="So phiên bản này giữa các máy để biết máy nào đang dùng bản cũ">Phiên bản 14/12/2026 · v85</span>
+  <span class="pill demo" id="ver" title="So phiên bản này giữa các máy để biết máy nào đang dùng bản cũ">Phiên bản 14/12/2026 · v86</span>
   <button type="button" class="linkbtn" id="fbBtn">Báo lỗi / góp ý</button>
 </footer>
 
@@ -5057,6 +5057,7 @@ const HD_TPL="UEsDBBQAAAAIAAAAIQCtR6MvaQEAAMIFAAATAAAAW0NvbnRlbnRfVHlwZXNdLnhtbM
 
   $('hdGo').onclick = async () => {
     if (!files.length) return;
+    if (!(($('who') || {}).value || '').trim()) { $('hdMsg').textContent = 'Nhập tên của bạn (góc trên bên phải) trước khi chuyển đổi.'; window.FFM_askName && window.FFM_askName(); return; }
     const btn = $('hdGo'); btn.disabled = true; $('hdMsg').textContent = 'Đang đọc file…';
     try {
       const F = [];
