@@ -110,7 +110,34 @@
     const T = { nw: table(''), reg: REGIONS.map(r => ({ r, t: table(r) })) };
     const m = (D.to || '').split('/'), mm = m.length === 3 ? `${m[1]}/${m[2]}` : '', prev = m.length === 3 ? (+m[1] === 1 ? `12/${+m[2] - 1}` : `${String(+m[1] - 1).padStart(2, '0')}/${m[2]}`) : '';
     const hdThang = T.nw.tot.a;
-    return { nat, huy, T, noAcc: [...noAcc.entries()], noKv, mm, prev, hdThang, extra, D, dupInv };
+    const top = topAcc(D, nat, C);
+    return { nat, huy, T, noAcc: [...noAcc.entries()], noKv, mm, prev, hdThang, extra, D, dupInv, top };
+  }
+
+  // ---- Top 7 account có trị giá đơn về cao nhất trong ngày báo cáo (anh Tài 17/12) ----
+  // Ngày báo cáo = "đến ngày" của file; đơn về = cột "Ngày về đơn theo ĐĐH" đúng ngày đó; không tính PO hủy.
+  // File không có đơn về đúng ngày đó thì lấy ngày về đơn gần nhất trước đó (ghi rõ trên web).
+  const dayKey = v => {
+    if (v == null || v === '') return '';
+    if (typeof v === 'number') { if (v < 20000) return ''; const d = new Date(Math.round((Math.floor(v) - 25569) * 864e5)); return `${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, '0')}-${String(d.getUTCDate()).padStart(2, '0')}`; }
+    const m = String(v).match(/(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{4})/); if (m) return `${m[3]}-${m[2].padStart(2, '0')}-${m[1].padStart(2, '0')}`;
+    const m2 = String(v).match(/(\d{4})-(\d{2})-(\d{2})/); return m2 ? `${m2[1]}-${m2[2]}-${m2[3]}` : '';
+  };
+  const showDay = k => k ? k.split('-').reverse().join('/') : '';
+  function topAcc(D, nat, C) {
+    if (C.ddh < 0) return { err: 'File không có cột "Ngày về đơn theo ĐĐH" nên chưa tính được top account theo ngày.' };
+    const want = dayKey(D.to);
+    const days = [...new Set(nat.map(o => dayKey(o.raw[C.ddh])).filter(Boolean))].sort();
+    if (!days.length) return { err: 'Cột "Ngày về đơn theo ĐĐH" đang trống nên chưa tính được top account theo ngày.' };
+    const day = want && days.includes(want) ? want : (days.filter(d => !want || d <= want).pop() || days[days.length - 1]);
+    const g = new Map(); let n = 0, v = 0;
+    nat.forEach(o => {
+      if (dayKey(o.raw[C.ddh]) !== day) return;
+      const k = o.acc || String(o.raw[C.code] || '').trim().toUpperCase().replace(/HP$/, '') || '(trống)';
+      const x = g.get(k) || { acc: k, kenh: o.kenh, noAcc: !o.acc, n: 0, v: 0 }; x.n++; x.v += o.val; g.set(k, x); n++; v += o.val;
+    });
+    const list = [...g.values()].sort((a, b) => b.v - a.v).slice(0, 7);
+    return { day: showDay(day), want: showDay(want), moved: want && day !== want, list, n, v, accs: g.size };
   }
 
   // ---- ghi file Excel: sheet Total lấy nguyên mẫu (định dạng + công thức) từ file Total PO update của anh Tài ----
@@ -196,6 +223,23 @@
     k('Chưa giao', (R.T.nw.rows[1].n + R.T.nw.rows[3].n) + ' đơn', fmtTr(R.T.nw.rows[1].v + R.T.nw.rows[3].v));
     k('PO hủy', R.huy.length + ' đơn', fmtTr(R.huy.reduce((s, o) => s + o.val, 0)));
     box.append(sum);
+    if (R.top) {
+      const w = el('div', 'rp-tbl rp-top'), t = R.top;
+      if (t.err) { w.append(el('h3', '', '🏆 Top 7 account trị giá đơn về cao nhất'), el('p', 'note', t.err)); }
+      else {
+        w.append(el('h3', '', `🏆 Top 7 account trị giá đơn về cao nhất ngày ${t.day}`));
+        w.append(el('p', 'note', `Ngày ${t.day}: ${t.n.toLocaleString('vi-VN')} đơn về (không tính PO hủy), ${t.accs} account, tổng ${vnd(t.v)} đ.` + (t.moved ? ` File không có đơn về ngày ${t.want} nên lấy ngày về đơn gần nhất.` : '')));
+        const tb = el('table'), th = el('tr');
+        ['#', 'Account', 'Kênh', 'Số đơn', 'Trị giá đơn', '% ngày'].forEach(x => th.append(el('th', '', x))); tb.append(th);
+        t.list.forEach((x, i) => {
+          const tr = el('tr');
+          tr.append(el('td', '', String(i + 1)), el('td', '', x.acc + (x.noAcc ? ' (mã KH, chưa có ACC)' : '')), el('td', '', x.kenh || ''), el('td', 'n', x.n.toLocaleString('vi-VN')), el('td', 'n', vnd(x.v)), el('td', 'n', t.v ? (x.v / t.v * 100).toFixed(1).replace('.', ',') + '%' : ''));
+          tb.append(tr);
+        });
+        const sc = el('div', 'tbl-scroll'); sc.append(tb); w.append(sc);
+      }
+      box.append(w);
+    }
     [['Nation Wide', R.T.nw]].concat(R.T.reg.map(x => [x.r, x.t])).forEach(([name, t]) => {
       const wrap = el('div', 'rp-tbl');
       wrap.append(el('h3', '', name));
