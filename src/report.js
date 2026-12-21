@@ -58,10 +58,10 @@
     const head = []; for (let c = 0; c < width; c++) head.push(String(H2[c] || H1[c] || '').replace(/\r/g, '').trim());
     const col = re => head.findIndex(x => re.test(fold(x)));
     const C = {
-      so: col(/^ma phieu xuat/), cname: col(/^ten khach hang/), ddh: col(/^ngay ve don theo ddh/), code: col(/^ma khach hang/), val: col(/^tri gia don hang/), dvvc: col(/^ngay ban giao don hang cho dvvc/),
+      so: col(/^ma phieu xuat/), cname: col(/^ten khach hang/), ddh: col(/^ngay ve don theo ddh/), nv: col(/^ngay ve( \(|$)/), code: col(/^ma khach hang/), val: col(/^tri gia don hang/), dvvc: col(/^ngay ban giao don hang cho dvvc/),
       inv: col(/^so hoa don/), amt: col(/^amount/), st: col(/^tinh trang don hang$/), sl: col(/smartlog/), kho: col(/^kho xuat/), stt: col(/^so tt/), de: col(/^ma phieu de xuat \(code\)/)
     };
-    const miss = Object.entries(C).filter(([k, v]) => v < 0 && !['stt', 'de', 'ddh'].includes(k)).map(([k]) => k);
+    const miss = Object.entries(C).filter(([k, v]) => v < 0 && !['stt', 'de', 'ddh', 'nv'].includes(k)).map(([k]) => k);
     if (miss.length) throw new Error('File thiếu cột: ' + miss.join(', '));
     const range = rows.slice(0, h).map(r => r.join(' ')).join(' ').match(/(\d{1,2}\/\d{1,2}\/\d{4})\s*đến ngày:?\s*(\d{1,2}\/\d{1,2}\/\d{4})/i);
     const data = rows.slice(h + 2).filter(r => String(r[C.de >= 0 ? C.de : C.so] || '').trim() || num(r[C.val]));
@@ -115,7 +115,7 @@
   }
 
   // ---- Top 7 account có trị giá đơn về cao nhất trong ngày báo cáo (anh Tài 17/12) ----
-  // Ngày báo cáo = "đến ngày" của file; đơn về = cột "Ngày về đơn theo ĐĐH" đúng ngày đó; không tính PO hủy.
+  // Ngày báo cáo = "đến ngày" của file; đơn về = cột "Ngày về (Receiving Date)" đúng ngày đó (v88: trước dùng "Ngày về đơn theo ĐĐH" nên sót AEON 21/12); không tính PO hủy.
   // File không có đơn về đúng ngày đó thì lấy ngày về đơn gần nhất trước đó (ghi rõ trên web).
   const dayKey = v => {
     if (v == null || v === '') return '';
@@ -125,19 +125,27 @@
   };
   const showDay = k => k ? k.split('-').reverse().join('/') : '';
   function topAcc(D, nat, C) {
-    if (C.ddh < 0) return { err: 'File không có cột "Ngày về đơn theo ĐĐH" nên chưa tính được top account theo ngày.' };
+    const dc = C.nv >= 0 ? C.nv : C.ddh, dn = C.nv >= 0 ? 'Ngày về' : 'Ngày về đơn theo ĐĐH';
+    if (dc < 0) return { err: 'File không có cột "Ngày về" nên chưa tính được top account theo ngày.' };
     const want = dayKey(D.to);
-    const days = [...new Set(nat.map(o => dayKey(o.raw[C.ddh])).filter(Boolean))].sort();
-    if (!days.length) return { err: 'Cột "Ngày về đơn theo ĐĐH" đang trống nên chưa tính được top account theo ngày.' };
+    const days = [...new Set(nat.map(o => dayKey(o.raw[dc])).filter(Boolean))].sort();
+    if (!days.length) return { err: `Cột "${dn}" đang trống nên chưa tính được top account theo ngày.` };
     const day = want && days.includes(want) ? want : (days.filter(d => !want || d <= want).pop() || days[days.length - 1]);
+    // mã KH chưa có trong DMKH (vd AEONHP0033): đoán ACC theo đầu mã (ACC dài nhất khớp) để không tách 1 account ra nhiều dòng
+    const kenhOf = {}; nat.forEach(o => { if (o.acc && !kenhOf[o.acc]) kenhOf[o.acc] = o.kenh; });
+    Object.values(window.FFM_ACCMAP || {}).concat(Object.values(SHARED.acc || {})).forEach(x => { if (x && x[0] && !kenhOf[x[0]]) kenhOf[x[0]] = x[1]; });
+    const accs = Object.keys(kenhOf).map(a => [a, a.replace(/[^A-Z0-9]/gi, '').toUpperCase()]).filter(x => x[1].length >= 2).sort((a, b) => b[1].length - a[1].length);
     const g = new Map(); let n = 0, v = 0;
     nat.forEach(o => {
-      if (dayKey(o.raw[C.ddh]) !== day) return;
-      const k = o.acc || String(o.raw[C.code] || '').trim().toUpperCase().replace(/HP$/, '') || '(trống)';
-      const x = g.get(k) || { acc: k, kenh: o.kenh, noAcc: !o.acc, n: 0, v: 0 }; x.n++; x.v += o.val; g.set(k, x); n++; v += o.val;
+      if (dayKey(o.raw[dc]) !== day) return;
+      const code = String(o.raw[C.code] || '').trim().toUpperCase().replace(/HP$/, '');
+      const guess = o.acc ? null : accs.find(x => code.startsWith(x[1]));
+      const k = o.acc || (guess && guess[0]) || code || '(trống)';
+      const x = g.get(k) || { acc: k, kenh: o.kenh || (guess && kenhOf[guess[0]]) || '', noAcc: !o.acc && !guess, guessed: 0, n: 0, v: 0 };
+      if (guess) x.guessed++; x.n++; x.v += o.val; g.set(k, x); n++; v += o.val;
     });
     const list = [...g.values()].sort((a, b) => b.v - a.v).slice(0, 7);
-    return { day: showDay(day), want: showDay(want), moved: want && day !== want, list, n, v, accs: g.size };
+    return { day: showDay(day), want: showDay(want), moved: want && day !== want, list, n, v, accs: g.size, dn };
   }
 
   // ---- ghi file Excel: sheet Total lấy nguyên mẫu (định dạng + công thức) từ file Total PO update của anh Tài ----
@@ -228,12 +236,12 @@
       if (t.err) { w.append(el('h3', '', '🏆 Top 7 account trị giá đơn về cao nhất'), el('p', 'note', t.err)); }
       else {
         w.append(el('h3', '', `🏆 Top 7 account trị giá đơn về cao nhất ngày ${t.day}`));
-        w.append(el('p', 'note', `Ngày ${t.day}: ${t.n.toLocaleString('vi-VN')} đơn về (không tính PO hủy), ${t.accs} account, tổng ${vnd(t.v)} đ.` + (t.moved ? ` File không có đơn về ngày ${t.want} nên lấy ngày về đơn gần nhất.` : '')));
+        w.append(el('p', 'note', `Ngày ${t.day} (theo cột "${t.dn}"): ${t.n.toLocaleString('vi-VN')} đơn về (không tính PO hủy), ${t.accs} account, tổng ${vnd(t.v)} đ.` + (t.moved ? ` File không có đơn về ngày ${t.want} nên lấy ngày về đơn gần nhất.` : '')));
         const tb = el('table'), th = el('tr');
         ['#', 'Account', 'Kênh', 'Số đơn', 'Trị giá đơn', '% ngày'].forEach(x => th.append(el('th', '', x))); tb.append(th);
         t.list.forEach((x, i) => {
           const tr = el('tr');
-          tr.append(el('td', '', String(i + 1)), el('td', '', x.acc + (x.noAcc ? ' (mã KH, chưa có ACC)' : '')), el('td', '', x.kenh || ''), el('td', 'n', x.n.toLocaleString('vi-VN')), el('td', 'n', vnd(x.v)), el('td', 'n', t.v ? (x.v / t.v * 100).toFixed(1).replace('.', ',') + '%' : ''));
+          tr.append(el('td', '', String(i + 1)), el('td', '', x.acc + (x.noAcc ? ' (mã KH, chưa có ACC)' : x.guessed ? ` (có ${x.guessed} đơn mã KH chưa có trong DMKH)` : '')), el('td', '', x.kenh || ''), el('td', 'n', x.n.toLocaleString('vi-VN')), el('td', 'n', vnd(x.v)), el('td', 'n', t.v ? (x.v / t.v * 100).toFixed(1).replace('.', ',') + '%' : ''));
           tb.append(tr);
         });
         const sc = el('div', 'tbl-scroll'); sc.append(tb); w.append(sc);
