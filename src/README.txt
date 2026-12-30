@@ -47,3 +47,4 @@ QUY TẮC
 - Kaiser (v78 bản chính + beta; góp ý Tiến 20/11): nhận cột barcode tên "Mã hàng" (bcHead riêng của Kaiser). Mẫu cũ cột Barcode đọc như trước.
 - Wefresh Excel mẫu 2 (v79 beta; góp ý Thắng 21/11, file "Wefresh thái hà.xlsx"): [Barcode | Product Name | WEFRESH_174 Thái Hà | WEFRESH0001]. Mã = cột A Barcode, SL = cột tên cửa hàng (C), mã KH ô WEFRESHxxxx (D1); ghi chú KM cột D hiện cạnh dòng. Lấy barcode (không phải product code). Mẫu Ngân (Mã vật tư/Đặt) đọc như trước.
 - Popup "Nuôi Mây" (v89 bản chính + beta, 30/12/2026): src/nuoi-may.html, ghép sau tet.html. Hiện khi mở trang, mỗi người tối đa 3 lần, mỗi ngày 1 lần (localStorage ffm-nuoi-may); bấm "Nuôi rồi" thì thôi hẳn; mở lại bằng nút "Nuôi Mây" ở chân trang. Muốn tắt: bỏ "cat nuoi-may.html;" trong build.sh rồi dựng lại.
+- v90 (30/12/2026, bản chính + beta): popup Nuôi Mây đổi link và mã QR TikTok sang @maymeexcel.
