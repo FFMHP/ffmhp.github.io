@@ -643,7 +643,7 @@ button.danger{color:var(--err);border-color:var(--err)}
 
 <footer class="foot">
   <span>Hyperion · FFM Tools</span>
-  <span class="pill demo" id="ver" title="So phiên bản này giữa các máy để biết máy nào đang dùng bản cũ">Phiên bản 30/12/2026 · v90</span>
+  <span class="pill demo" id="ver" title="So phiên bản này giữa các máy để biết máy nào đang dùng bản cũ">Phiên bản 30/12/2026 · v91</span>
   <button type="button" class="linkbtn" id="fbBtn">Báo lỗi / góp ý</button>
 </footer>
 
@@ -5379,7 +5379,7 @@ const HD_TPL="UEsDBBQAAAAIAAAAIQCtR6MvaQEAAMIFAAATAAAAW0NvbnRlbnRfVHlwZXNdLnhtbM
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
 </script>
-<!-- Popup "Nuôi Mây": hiện khi mở trang, mỗi người tối đa 3 lần, mỗi ngày 1 lần. Ghép cuối trang như tet.html. -->
+<!-- Popup "Nuôi Mây": hiện mỗi lần mở hoặc tải lại trang. Ghép cuối trang như tet.html. -->
 <style>
 .nm{width:min(520px,calc(100vw - 24px));max-height:calc(100dvh - 24px);box-sizing:border-box;margin:auto;padding:20px 24px 18px;border:1px solid var(--line);border-radius:16px;background:var(--surface);color:var(--fg);font-family:var(--f-body);overflow:auto;box-shadow:0 18px 50px rgba(0,0,0,.3)}
 .nm::backdrop{background:rgba(20,16,12,.55)}
@@ -5441,16 +5441,13 @@ const HD_TPL="UEsDBBQAAAAIAAAAIQCtR6MvaQEAAMIFAAATAAAAW0NvbnRlbnRfVHlwZXNdLnhtbM
 </dialog>
 <script>
 (function () {
-  var K = 'ffm-nuoi-may', MAX = 3, d = document.getElementById('nuoiMay');
+  var d = document.getElementById('nuoiMay');
   if (!d || !d.showModal) return;
   var than = document.getElementById('nmThan'), goc = than.innerHTML;
-  function doc() { try { return JSON.parse(localStorage.getItem(K)) || {}; } catch (e) { return {}; } }
-  function ghi(s) { try { localStorage.setItem(K, JSON.stringify(s)); } catch (e) {} }
   function mo() {
     d.classList.remove('on'); than.innerHTML = goc;
     document.getElementById('nmMai').onclick = function () { d.close(); };
     document.getElementById('nmRoi').onclick = function () {
-      var s = doc(); s.xong = 1; ghi(s);
       d.classList.add('on'); than.innerHTML = '<h2 role="status">Mây cảm ơn! Tối nay Mây được sạc đầy pin.</h2>';
       setTimeout(function () { if (d.open && d.classList.contains('on')) d.close(); }, 2600);
     };
@@ -5461,8 +5458,6 @@ const HD_TPL="UEsDBBQAAAAIAAAAIQCtR6MvaQEAAMIFAAATAAAAW0NvbnRlbnRfVHlwZXNdLnhtbM
   // nút mở lại ở chân trang
   var foot = document.querySelector('.foot');
   if (foot) { var b = document.createElement('button'); b.type = 'button'; b.className = 'linkbtn'; b.id = 'nmMo'; b.textContent = 'Nuôi Mây'; b.onclick = mo; foot.appendChild(b); }
-  var s = doc(), nay = new Date().toDateString();
-  if (s.xong || (s.n || 0) >= MAX || s.ngay === nay) return;
-  setTimeout(function () { s.n = (s.n || 0) + 1; s.ngay = nay; ghi(s); mo(); }, 700);
+  setTimeout(mo, 700);
 })();
 </script>
